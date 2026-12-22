@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "@jitl/quickjs-singlefile-cjs-release-sync": "^0.32.0",
+    "acorn": "^8.15.0",
+    "esbuild": "^0.25.10",
+    "pyodide": "^0.29.3",
+    "quickjs-emscripten-core": "^0.32.0"
+  }
+}

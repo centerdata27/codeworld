@@ -1,0 +1,26 @@
+{
+  "tickets": {
+    "py": "def ticket_total(adults, children):\n    return adults * 8 + children * 5",
+    "js": "function ticket_total(adults, children) {\n  return adults * 8 + children * 5;\n}"
+  },
+  "delivery": {
+    "py": "def delivery_fee(order_total, km):\n    if order_total >= 50:\n        return 0\n    if km <= 5:\n        return 3\n    return 7",
+    "js": "function delivery_fee(order_total, km) {\n  if (order_total >= 50) {\n    return 0;\n  }\n  if (km <= 5) {\n    return 3;\n  }\n  return 7;\n}"
+  },
+  "water": {
+    "py": "def refill_liters(levels, target):\n    total = 0\n    for level in levels:\n        if level < target:\n            total += target - level\n    return total",
+    "js": "function refill_liters(levels, target) {\n  let total = 0;\n  for (const level of levels) {\n    if (level < target) {\n      total += target - level;\n    }\n  }\n  return total;\n}"
+  },
+  "badges": {
+    "py": "def initials(name):\n    badge = ''\n    waiting = True\n    for letter in name:\n        if letter == ' ':\n            waiting = True\n        elif waiting:\n            badge += letter\n            waiting = False\n    return badge",
+    "js": "function initials(name) {\n  let badge = '';\n  let waiting = true;\n  for (const letter of name) {\n    if (letter === ' ') {\n      waiting = true;\n    } else if (waiting) {\n      badge += letter;\n      waiting = false;\n    }\n  }\n  return badge;\n}"
+  },
+  "orders": {
+    "py": "def fill_orders(stock, orders):\n    filled = []\n    for i in range(len(orders)):\n        if orders[i] <= stock:\n            stock -= orders[i]\n            filled.append(i)\n    return filled",
+    "js": "function fill_orders(stock, orders) {\n  const filled = [];\n  for (let i = 0; i < orders.length; i++) {\n    if (orders[i] <= stock) {\n      stock -= orders[i];\n      filled.push(i);\n    }\n  }\n  return filled;\n}"
+  },
+  "passes": {
+    "py": "def min_cost(fares, pass_price):\n    if len(fares) == 0:\n        return 0\n    cost = [0, fares[0]]\n    for i in range(1, len(fares)):\n        single = cost[i] + fares[i]\n        pair = cost[i - 1] + pass_price\n        cost.append(min(single, pair))\n    return cost[len(fares)]",
+    "js": "function min_cost(fares, pass_price) {\n  if (fares.length === 0) {\n    return 0;\n  }\n  const cost = [0, fares[0]];\n  for (let i = 1; i < fares.length; i++) {\n    const single = cost[i] + fares[i];\n    const pair = cost[i - 1] + pass_price;\n    cost.push(Math.min(single, pair));\n  }\n  return cost[fares.length];\n}"
+  }
+}

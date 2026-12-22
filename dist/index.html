@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c0e19">
+<title>Codeworld · Memory X-ray</title>
+<meta name="description" content="Play Star Hop, hatch companions and guide Byte through 20 coding missions. Write Python and JavaScript in six projects and see each change in memory.">
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="projects.css">
+<link rel="stylesheet" href="arcade.css">
+<script defer src="crew-art.js"></script>
+<script defer src="landscape.js"></script>
+<script defer src="scene.js"></script>
+<script defer src="traces.js"></script>
+<script defer src="lessons.js"></script>
+<script defer src="builder.js"></script>
+<script defer src="advanced.js"></script>
+<script defer src="expert.js"></script>
+<script defer src="rescue.js"></script>
+<script defer src="game.js"></script>
+<script defer src="projects-data.js"></script>
+<script defer src="project-art.js"></script>
+<script defer src="project-victory.js"></script>
+<script defer src="project-runner.js"></script>
+<script defer src="projects.js"></script>
+<script defer src="jumps.js"></script>
+<script defer src="hop-scene.js"></script>
+<script defer src="arcade.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap nav">
+    <div class="wordmark"><img alt="" src="logo.svg" width="36" height="34"><span>Codeworld</span></div>
+    <nav aria-label="Game">
+      <button id="arcadeBtn"><span data-icon="pad"></span>Arcade</button>
+      <button id="map" class="map" aria-label="Missions"><span data-icon="map"></span><span>Missions</span></button>
+      <button id="studio" aria-label="Projects"><span data-icon="folder"></span>Projects</button>
+      <span class="score" id="score" aria-label="0 stars earned"><span class="star" data-icon="star"></span><span id="scoreText">0 / 20</span></span>
+      <span class="separator"></span>
+      <button class="square" id="sound" aria-label="Turn sound on" title="Turn sound on"><span data-icon="mute"></span></button>
+      <button class="square" id="help" aria-label="How to play" title="How to play"><span data-icon="help"></span></button>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="arcade" hidden>
+  <section class="hopWorld" aria-label="Star Hop">
+    <canvas id="hopSky" aria-hidden="true"></canvas>
+    <canvas id="hopStage" aria-hidden="true"></canvas>
+    <button id="tapEgg" aria-label="Hatch this egg" title="Hatch egg" hidden></button>
+    <div class="hopHud">
+      <button id="islands" title="Choose an island"><span data-icon="map"></span><span id="islandName"></span><span data-icon="down"></span></button>
+      <button id="crew" title="Meet your crew"><canvas width="26" height="26" aria-hidden="true"></canvas>Crew<span id="crewCount"></span></button>
+    </div>
+    <span id="hopStatus" role="status"></span>
+  </section>
+  <div class="hopPanels">
+    <section class="panel hopLab" aria-label="Code and X-ray">
+      <div class="panelHead">
+        <h2><span data-icon="code"></span>Code</h2>
+        <div class="languages" id="hopLanguages" role="group" aria-label="Arcade language"></div>
+      </div>
+      <code id="hopCode"></code>
+      <section class="hopMemory" aria-label="Step through memory">
+        <div class="hopTools">
+          <h2><span data-icon="scan"></span>Memory X-ray</h2>
+          <div>
+            <button id="hopBack" aria-label="Previous line" title="Previous line"><span data-icon="back"></span></button>
+            <button id="hopRun" aria-label="Play" title="Play"><span data-icon="play"></span></button>
+            <button id="hopStep" aria-label="Next line" title="Next line"><span data-icon="step"></span></button>
+          </div>
+        </div>
+        <div id="hopValues"></div>
+        <p id="hopNote"></p>
+      </section>
+    </section>
+    <section class="panel hopQuiz" aria-labelledby="hopQuestion">
+      <div class="hopTop">
+        <h1>Star Hop</h1>
+        <span id="hopStars"></span>
+      </div>
+      <div class="hopTask">
+        <div id="jumpNumber" class="kicker"></div>
+        <h2 id="hopQuestion"></h2>
+        <p id="hopGoal"></p>
+        <div id="hopChoices"></div>
+        <div id="hopClue">
+          <button id="hopHint"><span data-icon="bulb"></span>Hint</button>
+          <p id="hopFeedback" role="status"></p>
+        </div>
+        <button class="primary" id="hopNext" hidden></button>
+        <button id="bonusQuest" hidden></button>
+      </div>
+    </section>
+  </div>
+</main>
+<main class="wrap game" id="missions">
+  <section class="world" aria-labelledby="title">
+    <div id="art" aria-hidden="true">
+      <canvas id="land"></canvas>
+      <canvas id="sprites"></canvas>
+    </div>
+    <div class="mission">
+      <div class="kicker" id="kicker"></div>
+      <h1 id="title">Power up Byte</h1>
+      <p id="objective"></p>
+      <div class="level" role="meter" aria-valuemin="0" aria-valuemax="5" aria-label="Battery charge" id="gauge">
+        <span class="bolt" aria-hidden="true"></span>
+        <span id="bars"><i></i><i></i><i></i><i></i><i></i></span><b id="charge"></b>
+      </div>
+    </div>
+  </section>
+  <div class="labs">
+    <section class="panel program" aria-labelledby="codeLabel">
+      <div class="panelHead">
+        <h2 id="codeLabel"><span data-icon="code"></span>Code</h2>
+        <div class="languages" role="group" aria-label="Programming language">
+          <button id="py" aria-pressed="true">
+            <svg width="17" height="17" aria-hidden="true" viewBox="0 0 32 32">
+              <path d="M15 1Q7 1 7 5V9H16V10H5Q0 10 0 16T5 23H8V20Q8 15 13 15H20Q24 15 24 11V5Q24 1 15 1Z" fill="#69baf0"/>
+              <circle cx="11.5" cy="5" r="1.5" fill="#101727"/>
+              <path d="M15 1Q7 1 7 5V9H16V10H5Q0 10 0 16T5 23H8V20Q8 15 13 15H20Q24 15 24 11V5Q24 1 15 1Z" fill="#ffda62" transform="rotate(180,16,16)"/>
+              <circle cx="20.5" cy="27" r="1.5" fill="#101727"/>
+            </svg>Python
+          </button>
+          <button id="js" aria-pressed="false"><span class="jsIcon" aria-hidden="true">JS</span>JavaScript</button>
+        </div>
+      </div>
+      <div class="editor"><code id="source" aria-label="Lesson code"></code></div>
+      <div class="terminal"><span data-icon="terminal"></span>Output <samp id="output"></samp></div>
+    </section>
+    <section class="panel xray" aria-labelledby="memoryLabel">
+      <div class="panelHead">
+        <h2 id="memoryLabel"><span data-icon="scan"></span>Memory X-ray</h2>
+        <div class="tools"><button id="build" hidden>Build</button><button id="info" class="square" aria-label="What am I seeing in memory?" title="About this X-ray"><span data-icon="info"></span></button></div>
+      </div>
+      <div id="memory" aria-label="Current variables"></div>
+      <div id="explain" aria-live="polite" aria-atomic="true">
+        <div class="speaker" aria-hidden="true"><img src="logo.svg" width="26" height="26" alt=""></div>
+        <p id="explanation"></p>
+      </div>
+    </section>
+  </div>
+  <section class="transport" aria-label="Playback controls">
+    <div class="buttons">
+      <button id="restart" class="square" title="Restart mission" aria-label="Restart mission"><span data-icon="restart"></span></button>
+      <button id="back" class="secondary" title="Previous step"><span data-icon="back"></span>Back</button>
+      <button id="step" class="primary"><span data-icon="step"></span>Step</button>
+      <button id="play" class="secondary"><span data-icon="play"></span>Run</button>
+    </div>
+    <div class="timeline">
+      <label id="stepLabel" for="time"></label>
+      <input type="range" min="0" step="1" id="time" value="1" aria-label="Move through the program">
+      <button class="speed" id="speed" title="Change playback speed">1×</button>
+    </div>
+  </section>
+  <noscript>Turn on JavaScript to play Codeworld.</noscript>
+</main>
+<main id="workshop" class="wrap" hidden>
+  <section class="projectHero" aria-labelledby="projectTitle">
+    <div class="brief">
+      <div class="projectMeta">
+        <button id="choose" class="picker" title="Choose a project"><span data-icon="folder"></span><span id="projectCount"></span><span data-icon="down"></span></button>
+        <span id="projectLevel"></span>
+        <span id="completed" hidden>Completed</span>
+      </div>
+      <h1 id="projectTitle"></h1>
+      <p id="projectBrief"></p>
+    </div>
+    <canvas id="projectArt" aria-hidden="true" width="200" height="80"></canvas>
+  </section>
+  <div class="projectSpec">
+    <div>
+      <span class="specLabel" id="specLabel">Write this function</span>
+      <code id="signature"></code>
+    </div>
+    <div id="exampleBox">
+      <span class="specLabel">Example</span>
+      <code id="example"></code>
+    </div>
+    <button class="secondary" id="showHints"><span data-icon="bulb"></span>Hints</button>
+  </div>
+  <div class="workpanes">
+    <section class="panel ide" aria-label="Project editor">
+      <div class="panelHead">
+        <h2><span data-icon="code"></span>Editor</h2>
+        <div id="langs" class="languages" role="group" aria-label="Project language"></div>
+        <button class="square" id="download" title="Download your code" aria-label="Download your code"><span data-icon="download"></span></button>
+      </div>
+      <div class="pad" id="pad">
+        <div id="highlight" hidden></div>
+        <div class="ruler" aria-hidden="true"><div id="lineNos"></div></div>
+        <textarea id="codeInput" wrap="off" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" maxlength="14000" aria-label="Your code"></textarea>
+      </div>
+      <div class="runTools">
+        <span id="draft"></span>
+        <button class="secondary" id="execute" title="Run your script without the project tests"><span data-icon="play"></span>Run code</button>
+        <button class="primary" id="runChecks" title="Run the project tests"><span data-icon="check"></span>Check tests</button>
+        <button id="stopCode" class="secondary" hidden><span data-icon="stop"></span>Stop</button>
+      </div>
+      <div class="projectTerminal">
+        <div class="consoleTitle"><span data-icon="terminal"></span>Output</div>
+        <pre id="printed"></pre>
+      </div>
+    </section>
+    <section class="panel inspector" aria-label="Project memory and tests">
+      <div class="panelHead">
+        <h2><span data-icon="scan"></span>Memory X-ray</h2>
+        <span id="scope"></span>
+      </div>
+      <div id="cases" hidden></div>
+      <div id="statusArea" aria-live="polite" aria-atomic="true"></div>
+      <div id="variables"></div>
+      <section id="playback" hidden aria-label="Replay your program">
+        <div class="traceRange"><label id="tracePosition" for="traceBar"></label><input type="range" id="traceBar" min="1" value="1"></div>
+        <div class="traceActions">
+          <button class="secondary" id="previousStep"><span data-icon="back"></span>Back</button>
+          <button class="secondary" id="nextStep"><span data-icon="step"></span>Step</button>
+          <button class="primary" id="watch"></button>
+        </div>
+      </section>
+    </section>
+  </div>
+  <div class="bottomLine">
+    <span id="saveInfo">Drafts are saved on this device.</span>
+    <button id="runnerHelp">How projects work</button>
+  </div>
+</main>
+<dialog id="popup" aria-labelledby="dialogTitle">
+  <button class="square" id="close" aria-label="Close"><span data-icon="close"></span></button>
+  <div id="dialogBody"></div>
+</dialog>
+</body>
+</html>
